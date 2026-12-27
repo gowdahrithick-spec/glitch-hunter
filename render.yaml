@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: glitch-hunter-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: SUPABASE_PRODUCTS_TABLE
+        value: products
+      - key: SUPABASE_OBSERVATIONS_TABLE
+        value: price_observations
